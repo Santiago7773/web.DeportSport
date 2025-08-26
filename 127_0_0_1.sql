@@ -1,0 +1,57 @@
+-- USUARIOS --
+
+CREATE DATABASE user_auth CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE user_auth;
+
+CREATE TABLE datos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  apellido VARCHAR(100) NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL
+);
+
+
+-- PRODUCTOS --
+
+CREATE TABLE IF NOT EXISTS productos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  referencia VARCHAR(100) NOT NULL UNIQUE,
+  nombre_producto VARCHAR(255) NOT NULL,
+  imagen VARCHAR(255),
+  descripcion TEXT,
+  precio DECIMAL(10,2) NOT NULL DEFAULT 0
+);
+
+
+-- CARRITO DE COMPRAS --
+
+CREATE TABLE IF NOT EXISTS carrito (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  referencia VARCHAR(100) NOT NULL UNIQUE,
+  nombre_producto VARCHAR(255) NOT NULL,
+  imagen VARCHAR(255),
+  descripcion TEXT,
+  precio DECIMAL(10,2) NOT NULL DEFAULT 0
+);
+
+
+-- MENSAJES RECIBIDOS DE CONTACTENOS
+
+CREATE TABLE if NOT  EXISTS Mensajes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  asunto VARCHAR(100) NOT NULL,
+  descripcion TEXT
+
+);
+
+
+
+
+
+
+DROP USER IF EXISTS 'JOSEPH'@'localhost';
+CREATE USER 'JOSEPH'@'localhost' IDENTIFIED BY 'otravez,yo1002';
+GRANT ALL PRIVILEGES ON user_auth.* TO 'JOSEPH'@'localhost';
+FLUSH PRIVILEGES;
